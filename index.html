@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WebOS</title>
+<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body class="dark-theme" id="desktop-body">
+
+<!-- Boot Screen -->
+<div id="boot-screen">
+  <div class="boot-logo">
+    <div class="boot-icon">⬡</div>
+    <div class="boot-title">WebOS Pro</div>
+  </div>
+  <div class="boot-spinner">
+    <div class="spinner-dot"></div>
+    <div class="spinner-dot"></div>
+    <div class="spinner-dot"></div>
+    <div class="spinner-dot"></div>
+    <div class="spinner-dot"></div>
+  </div>
+</div>
+
+<!-- Desktop -->
+<div id="desktop" class="hidden">
+
+  <!-- Wallpaper -->
+  <div id="wallpaper-layer"></div>
+
+  <!-- Desktop Icons -->
+  <div id="desktop-icons-container"></div>
+
+  <!-- Windows Container -->
+  <div id="windows-container"></div>
+
+  <!-- Context Menu -->
+  <div id="context-menu" class="hidden">
+    <div class="ctx-item" data-action="new-folder">📁 New Folder</div>
+    <div class="ctx-item" data-action="new-file">📄 New File</div>
+    <div class="ctx-divider"></div>
+    <div class="ctx-item" data-action="refresh">🔄 Refresh</div>
+    <div class="ctx-item" data-action="sort-icons">⊞ Sort Icons</div>
+    <div class="ctx-divider"></div>
+    <div class="ctx-item" data-action="settings">⚙️ Display Settings</div>
+    <div class="ctx-item" data-action="change-wallpaper">🖼️ Change Wallpaper</div>
+    <div class="ctx-divider"></div>
+    <div class="ctx-item" data-action="toggle-theme">🌓 Toggle Theme</div>
+  </div>
+
+  <!-- Icon Context Menu -->
+  <div id="icon-context-menu" class="hidden">
+    <div class="ctx-item" data-action="open-icon">📂 Open</div>
+    <div class="ctx-item" data-action="rename-icon">✏️ Rename</div>
+    <div class="ctx-divider"></div>
+    <div class="ctx-item" data-action="delete-icon">🗑️ Delete</div>
+  </div>
+
+  <!-- Notification Area -->
+  <div id="notifications-container"></div>
+
+  <!-- Taskbar -->
+  <div id="taskbar">
+    <div class="taskbar-left">
+      <button id="start-btn" class="taskbar-btn start-btn" title="Start">
+        <span class="start-icon">⊞</span>
+      </button>
+      <button class="taskbar-btn" id="search-btn" title="Search">
+        <span>🔍</span>
+      </button>
+      <div id="taskbar-apps"></div>
+    </div>
+    <div class="taskbar-center">
+      <div id="taskbar-clock">
+        <div id="clock-time">00:00</div>
+        <div id="clock-date">Mon, Jan 1</div>
+      </div>
+    </div>
+    <div class="taskbar-right">
+      <button class="taskbar-btn" id="theme-toggle-btn" title="Toggle Theme">🌓</button>
+      <button class="taskbar-btn" id="notif-btn" title="Notifications">🔔</button>
+      <button class="taskbar-btn" id="quick-settings-btn" title="Quick Settings">⚡</button>
+      <div id="system-tray">
+        <span class="tray-icon" title="WiFi">📶</span>
+        <span class="tray-icon" title="Volume">🔊</span>
+        <span class="tray-icon" title="Battery">🔋</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Start Menu -->
+  <div id="start-menu" class="hidden glass-panel">
+    <div class="start-header">
+      <div class="user-profile">
+        <div class="user-avatar">👤</div>
+        <div class="user-info">
+          <div class="user-name">WebOS User</div>
+          <div class="user-status">Online</div>
+        </div>
+      </div>
+    </div>
+    <div class="start-search-wrap">
+      <input type="text" id="start-search" placeholder="Search apps, files, settings..." autocomplete="off">
+    </div>
+    <div class="start-section-label">Pinned</div>
+    <div id="start-apps-grid"></div>
+    <div class="start-section-label">Recently Opened</div>
+    <div id="recent-apps-list"></div>
+    <div class="start-footer">
+      <button class="power-btn" data-action="sleep" title="Sleep">😴</button>
+      <button class="power-btn" data-action="restart" title="Restart">🔄</button>
+      <button class="power-btn" data-action="shutdown" title="Shutdown">⏻</button>
+    </div>
+  </div>
+
+  <!-- Search Panel -->
+  <div id="search-panel" class="hidden glass-panel">
+    <div class="search-panel-header">
+      <input type="text" id="global-search" placeholder="Search everything..." autocomplete="off">
+    </div>
+    <div id="search-results"></div>
+  </div>
+
+  <!-- Quick Settings Panel -->
+  <div id="quick-settings-panel" class="hidden glass-panel">
+    <div class="qs-title">Quick Settings</div>
+    <div class="qs-toggles">
+      <div class="qs-toggle active" id="qs-wifi">📶 WiFi</div>
+      <div class="qs-toggle active" id="qs-bluetooth">📡 Bluetooth</div>
+      <div class="qs-toggle" id="qs-dnd">🔕 Do Not Disturb</div>
+      <div class="qs-toggle" id="qs-night">🌙 Night Mode</div>
+    </div>
+    <div class="qs-sliders">
+      <div class="qs-slider-row">
+        <span>🔆</span>
+        <input type="range" id="brightness-slider" min="30" max="100" value="80">
+        <span id="brightness-val">80%</span>
+      </div>
+      <div class="qs-slider-row">
+        <span>🔊</span>
+        <input type="range" id="volume-slider" min="0" max="100" value="70">
+        <span id="volume-val">70%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Wallpaper Picker Modal -->
+  <div id="wallpaper-modal" class="modal hidden">
+    <div class="modal-panel glass-panel">
+      <div class="modal-header">
+        <span>🖼️ Wallpaper Picker</span>
+        <button class="modal-close" id="wallpaper-modal-close">✕</button>
+      </div>
+      <div id="wallpaper-grid"></div>
+      <div class="modal-footer">
+        <label class="btn-primary">
+          📁 Upload Custom
+          <input type="file" id="wallpaper-upload" accept="image/*" style="display:none">
+        </label>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end #desktop -->
+
+<script src="script.js"></script>
+</body>
+</html>
